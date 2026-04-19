@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ movie.title }} — CinemaIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">▶</span>
+        <span class="logo-text">Cinema<em>IQ</em></span>
+      </a>
+      <nav class="header-nav">
+        <a href="/" class="nav-link">← Back</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── MOVIE HERO ───────────────────────────────────────────── -->
+  <section class="detail-hero">
+    <div class="detail-hero-bg">
+      <div class="detail-genre-word">{{ movie.genres[0] if movie.genres else 'Film' }}</div>
+    </div>
+    <div class="container detail-hero-inner">
+      <div class="detail-poster-placeholder">
+        <span class="poster-year">{{ movie.year or '?' }}</span>
+        <div class="poster-genres-list">
+          {% for g in movie.genres %}
+          <span>{{ g }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="detail-info">
+        <div class="detail-genres">
+          {% for g in movie.genres %}
+          <span class="tag tag--lg">{{ g }}</span>
+          {% endfor %}
+        </div>
+        <h1 class="detail-title">{{ movie.title }}</h1>
+        {% if movie.year %}<p class="detail-year">{{ movie.year }}</p>{% endif %}
+        <div class="detail-stats">
+          <div class="stat-block">
+            <span class="stat-val">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.5l-4.2 2.5.8-4.7L1.2 6l4.7-.7z"/></svg>
+              {{ "%.2f"|format(movie.weighted_rating) }}
+            </span>
+            <span class="stat-label">Weighted Rating</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-val">{{ "%.1f"|format(movie.mean_rating) }}</span>
+            <span class="stat-label">Mean Rating</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-val">{{ movie.rating_count | int | string }}</span>
+            <span class="stat-label">Total Ratings</span>
+          </div>
+        </div>
+        <a
+          href="https://www.imdb.com/find/?q={{ movie.title | urlencode }}"
+          target="_blank"
+          rel="noopener"
+          class="btn btn--outline"
+        >
+          View on IMDb ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SIMILAR MOVIES ───────────────────────────────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Similar films</h2>
+        <p class="section-desc">
+          Ranked by content similarity — genre, themes, and user-assigned tags.
+        </p>
+      </div>
+      <div class="movie-grid">
+        {% for m in recommendations %}
+        <a href="/movie/{{ m.movie_id }}" class="movie-card" data-id="{{ m.movie_id }}">
+          <div class="card-poster">
+            <span class="card-year">{{ m.year or '—' }}</span>
+            <div class="card-genre-bg">{{ m.genres[0] if m.genres else 'Film' }}</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">{{ m.title }}</h3>
+            <div class="card-meta">
+              <span class="card-rating">
+                <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12"><path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.5l-4.2 2.5.8-4.7L1.2 6l4.7-.7z"/></svg>
+                {{ "%.1f"|format(m.weighted_rating) }}
+              </span>
+              <span class="card-count">{{ m.rating_count | int }} ratings</span>
+            </div>
+            <div class="card-genres">
+              {% for g in m.genres[:3] %}
+              <span class="tag">{{ g }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Cinema<em>IQ</em></p>
+      <p class="footer-copy">Built with Python · Flask · scikit-surprise · scikit-learn · MovieLens</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

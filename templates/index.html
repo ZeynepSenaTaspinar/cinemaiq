@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CinemaIQ — Intelligent Movie Recommendations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ──────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">▶</span>
+        <span class="logo-text">Cinema<em>IQ</em></span>
+      </a>
+      <nav class="header-nav">
+        <a href="/api/stats" target="_blank" class="nav-link">API</a>
+        <a href="https://github.com" target="_blank" class="nav-link">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── HERO ─────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">AI-Powered · MovieLens Dataset · Hybrid Recommender</p>
+      <h1 class="hero-title">
+        Discover your<br><em>next favourite film.</em>
+      </h1>
+      <p class="hero-sub">
+        A hybrid ML engine combining collaborative filtering (SVD) and
+        content-based similarity to surface films you'll actually love.
+      </p>
+
+      <!-- Search bar -->
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search a movie title…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <kbd class="search-kbd">⏎</kbd>
+        </div>
+        <ul class="search-results" id="searchResults" hidden></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RATE & DISCOVER ──────────────────────────────────────── -->
+  <section class="section rate-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Personalised for you</h2>
+        <p class="section-desc">Rate a few films and get recommendations tailored to your taste.</p>
+      </div>
+
+      <div class="rate-panel">
+        <div class="rate-search-area">
+          <input
+            type="text"
+            id="rateSearchInput"
+            class="field-input"
+            placeholder="Search a movie to rate…"
+            autocomplete="off"
+          />
+          <ul class="search-results rate-results" id="rateResults" hidden></ul>
+        </div>
+
+        <div class="rated-list" id="ratedList">
+          <!-- Rated items injected here by JS -->
+          <p class="rate-empty" id="rateEmpty">No films rated yet. Search above to add some.</p>
+        </div>
+
+        <button class="btn btn--primary" id="getRecsBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          Get My Recommendations
+        </button>
+
+        <div class="recs-output" id="recsOutput" hidden>
+          <h3 class="recs-heading">Your picks</h3>
+          <div class="movie-grid" id="recsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TOP MOVIES ───────────────────────────────────────────── -->
+  <section class="section top-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Top-rated</h2>
+        <p class="section-desc">Highest rated films in the dataset, weighted by popularity.</p>
+      </div>
+      <div class="movie-grid" id="topGrid">
+        {% for m in top_movies %}
+        <a href="/movie/{{ m.movie_id }}" class="movie-card" data-id="{{ m.movie_id }}">
+          <div class="card-poster">
+            <span class="card-year">{{ m.year or '—' }}</span>
+            <div class="card-genre-bg">{{ m.genres[0] if m.genres else 'Film' }}</div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">{{ m.title }}</h3>
+            <div class="card-meta">
+              <span class="card-rating">
+                <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12"><path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.5l-4.2 2.5.8-4.7L1.2 6l4.7-.7z"/></svg>
+                {{ "%.1f"|format(m.weighted_rating) }}
+              </span>
+              <span class="card-count">{{ m.rating_count | int }} ratings</span>
+            </div>
+            <div class="card-genres">
+              {% for g in m.genres[:3] %}
+              <span class="tag">{{ g }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ───────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Cinema<em>IQ</em></p>
+      <p class="footer-copy">
+        Built with Python · Flask · scikit-surprise · scikit-learn
+        · MovieLens dataset by GroupLens Research
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
