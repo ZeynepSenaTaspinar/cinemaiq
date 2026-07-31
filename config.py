@@ -5,7 +5,12 @@ All tuneable hyper-parameters, paths, and constants live here so they are
 easy to find, change, and document.
 """
 
+import os
 from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -82,5 +87,5 @@ TOP_MOVIES_N   = 100          # pool used for popularity-based fallback
 # Flask
 # ---------------------------------------------------------------------------
 
-SECRET_KEY   = "cinemaiq-dev-secret-change-in-production"
+SECRET_KEY   = os.environ.get("SECRET_KEY", "cinemaiq-dev-secret-change-in-production")
 MAX_CONTENT_LENGTH = 1 * 1024 * 1024  # 1 MB request cap

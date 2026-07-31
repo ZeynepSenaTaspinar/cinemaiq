@@ -9,8 +9,8 @@ the cached files under data/raw/.
 
 from __future__ import annotations
 
-import io
 import logging
+import sys
 import zipfile
 from pathlib import Path
 
@@ -18,11 +18,16 @@ import pandas as pd
 import requests
 from tqdm import tqdm
 
-import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from config import (
-    MOVIELENS_URL, MOVIELENS_ZIP, MOVIELENS_SUBDIR,
-    RAW_DIR, RATINGS_FILE, MOVIES_FILE, TAGS_FILE, LINKS_FILE,
+    LINKS_FILE,
+    MOVIELENS_SUBDIR,
+    MOVIELENS_URL,
+    MOVIELENS_ZIP,
+    MOVIES_FILE,
+    RATINGS_FILE,
+    RAW_DIR,
+    TAGS_FILE,
 )
 
 logger = logging.getLogger(__name__)

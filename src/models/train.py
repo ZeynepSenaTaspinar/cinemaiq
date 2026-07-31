@@ -19,25 +19,31 @@ from __future__ import annotations
 
 import logging
 import pickle
+import sys
 import time
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from config import (
-    SVD_N_FACTORS, SVD_N_EPOCHS, SVD_LR_ALL, SVD_REG_ALL, SVD_RANDOM_STATE,
-    MOVIE_META_FILE, SVD_MODEL_FILE, ENCODER_FILE,
-    PROCESSED_DIR, MODELS_DIR,
+    MODELS_DIR,
+    MOVIE_META_FILE,
+    PROCESSED_DIR,
+    SVD_LR_ALL,
+    SVD_MODEL_FILE,
+    SVD_N_EPOCHS,
+    SVD_N_FACTORS,
+    SVD_RANDOM_STATE,
+    SVD_REG_ALL,
 )
 from src.data.loader import load_all
 from src.data.preprocessor import preprocess
 from src.models.features import (
     build_content_features,
-    compute_item_similarity,
     build_user_item_matrix,
+    compute_item_similarity,
     save_features,
 )
 

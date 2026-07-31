@@ -3,9 +3,12 @@ CinemaIQ - Intelligent Movie Recommendation Engine
 Main Flask application entry point.
 """
 
-import os
 import logging
-from flask import Flask, render_template, request, jsonify
+import os
+
+from flask import Flask, jsonify, render_template, request
+
+import config
 from src.api.recommender_api import RecommenderAPI
 from src.models.inference import RecommendationEngine
 
@@ -25,6 +28,8 @@ logger = logging.getLogger(__name__)
 def create_app() -> Flask:
     app = Flask(__name__, template_folder="templates", static_folder="static")
     app.config["JSON_SORT_KEYS"] = False
+    app.config["SECRET_KEY"] = config.SECRET_KEY
+    app.config["MAX_CONTENT_LENGTH"] = config.MAX_CONTENT_LENGTH
 
     # Initialise the recommendation engine (loads artefacts from disk)
     engine = RecommendationEngine()
@@ -53,15 +58,28 @@ def create_app() -> Flask:
     # JSON / REST routes
     # -----------------------------------------------------------------------
 
+    def _parse_positive_int(value, default: int, cap: int) -> int:
+        """Parse a positive int within (0, cap], raising ValueError on bad input."""
+        parsed = int(value) if value is not None else default
+        if parsed <= 0:
+            raise ValueError("must be a positive integer")
+        return min(parsed, cap)
+
     @app.route("/api/search")
     def api_search():
         query = request.args.get("q", "").strip()
-        limit = min(int(request.args.get("limit", 10)), 50)
+        try:
+            limit = _parse_positive_int(request.args.get("limit"), default=10, cap=50)
+        except ValueError:
+            return jsonify({"error": "'limit' must be a positive integer"}), 400
         return jsonify(api.search_movies(query, limit))
 
     @app.route("/api/recommend/similar/<int:movie_id>")
     def api_similar(movie_id: int):
-        n = min(int(request.args.get("n", 10)), 50)
+        try:
+            n = _parse_positive_int(request.args.get("n"), default=10, cap=50)
+        except ValueError:
+            return jsonify({"error": "'n' must be a positive integer"}), 400
         return jsonify(api.similar_movies(movie_id, n))
 
     @app.route("/api/recommend/user", methods=["POST"])
@@ -72,7 +90,12 @@ def create_app() -> Flask:
         """
         payload = request.get_json(force=True, silent=True) or {}
         ratings = payload.get("ratings", [])
-        n       = min(int(payload.get("n", 10)), 50)
+        if not isinstance(ratings, list):
+            return jsonify({"error": "'ratings' must be a list"}), 400
+        try:
+            n = _parse_positive_int(payload.get("n"), default=10, cap=50)
+        except (ValueError, TypeError):
+            return jsonify({"error": "'n' must be a positive integer"}), 400
         return jsonify(api.personalised_recommendations(ratings, n))
 
     @app.route("/api/stats")

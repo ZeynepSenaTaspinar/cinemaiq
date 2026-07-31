@@ -17,6 +17,7 @@
 </p>
 
 <p align="center">
+  <img src="https://github.com/zeynepsenataspinar/cinemaiq/actions/workflows/ci.yml/badge.svg" alt="CI status"/>
   <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" alt="Python 3.11"/>
   <img src="https://img.shields.io/badge/Flask-3.0-green?logo=flask" alt="Flask"/>
   <img src="https://img.shields.io/badge/scikit--learn-1.5-orange?logo=scikit-learn" alt="scikit-learn"/>
@@ -100,7 +101,7 @@ The dataset is automatically downloaded on first run — no manual setup require
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yourusername/cinemaiq.git
+git clone https://github.com/zeynepsenataspinar/cinemaiq.git
 cd cinemaiq
 
 # 2. Create and activate a virtual environment
@@ -110,10 +111,13 @@ source .venv/bin/activate      # Windows: .venv\Scripts\activate
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Train the models (downloads data automatically)
+# 4. (Optional) copy the env template and adjust values
+cp .env.example .env
+
+# 5. Train the models (downloads data automatically)
 python train_pipeline.py
 
-# 5. Start the web app
+# 6. Start the web app
 python app.py
 ```
 
@@ -369,6 +373,14 @@ tests/test_inference.py::TestGetTopMovies::test_returns_n_results    PASSED
 tests/test_inference.py::TestRecommendSimilar::test_source_excluded  PASSED
 ...
 ```
+
+### Linting
+
+```bash
+ruff check .
+```
+
+Both `pytest` and `ruff check .` run automatically on every push and pull request via [GitHub Actions](.github/workflows/ci.yml).
 
 ---
 

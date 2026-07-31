@@ -8,7 +8,6 @@ We mock all file-based artefacts so the tests run without a trained model.
 
 import sys
 from pathlib import Path
-from unittest.mock import MagicMock, patch
 
 import numpy as np
 import pandas as pd
@@ -17,7 +16,6 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.models.inference import RecommendationEngine
-
 
 # ── Helpers ───────────────────────────────────────────────────────────────
 

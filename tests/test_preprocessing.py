@@ -8,20 +8,18 @@ Run with: pytest tests/ -v
 import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.data.preprocessor import (
+    _add_rating_stats,
+    _apply_min_activity_filter,
     _clean_movies,
     _clean_ratings,
     _clean_tags,
-    _apply_min_activity_filter,
-    _add_rating_stats,
 )
-
 
 # ── Fixtures ──────────────────────────────────────────────────────────────
 

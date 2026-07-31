@@ -17,13 +17,12 @@ from __future__ import annotations
 
 import logging
 import re
+import sys
 from pathlib import Path
 from typing import Tuple
 
-import numpy as np
 import pandas as pd
 
-import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from config import MIN_RATINGS_PER_MOVIE, MIN_RATINGS_PER_USER
 

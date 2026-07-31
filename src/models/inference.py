@@ -17,17 +17,23 @@ from __future__ import annotations
 
 import logging
 import pickle
+import sys
 from pathlib import Path
 from typing import Optional
 
 import numpy as np
 import pandas as pd
 
-import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from config import (
-    MOVIE_META_FILE, SVD_MODEL_FILE, SIMILARITY_FILE,
-    ENCODER_FILE, W_CONTENT, W_CF, DEFAULT_N_RECS, TOP_MOVIES_N,
+    DEFAULT_N_RECS,
+    ENCODER_FILE,
+    MOVIE_META_FILE,
+    SIMILARITY_FILE,
+    SVD_MODEL_FILE,
+    TOP_MOVIES_N,
+    W_CF,
+    W_CONTENT,
 )
 
 logger = logging.getLogger(__name__)
@@ -122,7 +128,6 @@ class RecommendationEngine:
 
         results = []
         for r_idx in ranked:
-            mid = int(self._movies.iloc[r_idx]["movieId"])
             results.append({
                 "movie":          self._movie_to_dict(self._movies.iloc[r_idx]),
                 "content_score":  float(scores[r_idx]),

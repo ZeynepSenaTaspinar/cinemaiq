@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import logging
 import pickle
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -26,12 +27,15 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.preprocessing import LabelEncoder
 
-import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from config import (
-    TFIDF_MAX_FEATURES, TFIDF_NGRAM_RANGE,
-    ITEM_MATRIX_FILE, SIMILARITY_FILE, ENCODER_FILE,
-    PROCESSED_DIR, MODELS_DIR,
+    ENCODER_FILE,
+    ITEM_MATRIX_FILE,
+    MODELS_DIR,
+    PROCESSED_DIR,
+    SIMILARITY_FILE,
+    TFIDF_MAX_FEATURES,
+    TFIDF_NGRAM_RANGE,
 )
 
 logger = logging.getLogger(__name__)
